@@ -4,6 +4,9 @@ import dev.misfitlabs.kotlinguice4.KotlinModule
 
 class GradesModule : KotlinModule() {
     override fun configure() {
-        TODO("Implement me!")
+        bind<GradesReader>().to<GradesReaderImpl>()
+        bind<GradesInitializer>().to<GradesInitializerImpl>()
     }
 }
+
+

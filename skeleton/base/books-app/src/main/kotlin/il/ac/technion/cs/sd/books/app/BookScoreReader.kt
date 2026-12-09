@@ -1,5 +1,6 @@
 package il.ac.technion.cs.sd.books.app
-
+import il.ac.technion.cs.sd.books.external.LineStorageFactory
+import com.google.inject.Inject
 /**
  * This class will only be instantiated by kotlin-guice after
  * BookScoreInitializer.setup() has been called
@@ -58,4 +59,17 @@ interface BookScoreReader {
      */
     fun getAverageScoreForBook(bookId: String): Double?
 
+}
+
+
+
+class BookScoreReaderImpl @Inject constructor(private val factory: LineStorageFactory): BookScoreReader {
+    override fun gaveReview(reviewerId: String, bookId: String): Boolean = TODO("IMPLEMENT")
+    override fun getScore(reviewerId: String, bookId: String): Int? = TODO("IMPLEMENT")
+    override fun getReviewedBooks(reviewerId: String): List<String> = TODO("IMPLEMENT")
+    override fun getAllReviewsByReviewer(reviewerId: String): Map<String, Int> = TODO("IMPLEMENT")
+    override fun getAverageScoreForReviewer(reviewerId: String): Double? = TODO("IMPLEMENT")
+    override fun getReviewers(bookId: String): List<String> = TODO("IMPLEMENT")
+    override fun getReviewsForBook(bookId: String): Map<String, Int> = TODO("IMPLEMENT")
+    override fun getAverageScoreForBook(bookId: String): Double? = TODO("IMPLEMENT")
 }

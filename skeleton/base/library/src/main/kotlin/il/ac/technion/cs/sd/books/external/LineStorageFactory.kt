@@ -1,5 +1,5 @@
 package il.ac.technion.cs.sd.books.external
-import javax.inject.Inject
+import com.google.inject.Inject
 
 interface LineStorageFactory {
     fun open(fileName: String): LineStorage

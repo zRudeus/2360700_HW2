@@ -4,6 +4,8 @@ import dev.misfitlabs.kotlinguice4.KotlinModule
 
 class BookScoreModule : KotlinModule() {
     override fun configure() {
-        TODO("Implement me!")
+
+        bind<BookScoreReader>().to<BookScoreReaderImpl>()
+        bind<BookScoreInitializer>().to<BookScoreInitializerImpl>()
     }
 }
