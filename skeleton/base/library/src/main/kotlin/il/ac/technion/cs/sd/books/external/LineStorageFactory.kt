@@ -1,5 +1,14 @@
 package il.ac.technion.cs.sd.books.external
+import javax.inject.Inject
 
 interface LineStorageFactory {
     fun open(fileName: String): LineStorage
+}
+
+class LineStorageFactoryImpl @Inject constructor(): LineStorageFactory {
+    val storages = mutableMapOf<String, LineStorage>()
+
+    override fun open(fileName: String): LineStorage =
+        storages.getOrPut(fileName) { LineStorageImpl() }
+
 }
