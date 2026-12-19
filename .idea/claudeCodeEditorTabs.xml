@@ -1,22 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ClaudeCodeEditorTabs">
-    <option name="activeSessionId" value="11f43ec3-fe4b-4830-a2ab-23c0cba1a7c4" />
+    <option name="activeSessionId" value="89d19546-44ae-4d5a-91b8-f03fab4994af" />
     <option name="openSessionIds">
       <list>
         <option value="c40a4a6d-1006-40e2-9e22-7395ef2861ce" />
         <option value="11f43ec3-fe4b-4830-a2ab-23c0cba1a7c4" />
+        <option value="89d19546-44ae-4d5a-91b8-f03fab4994af" />
       </list>
     </option>
     <option name="sessionPaths">
       <map>
         <entry key="11f43ec3-fe4b-4830-a2ab-23c0cba1a7c4" value="/sessions/3408ad6d-914c-4a80-9011-ff23650cc504" />
+        <entry key="89d19546-44ae-4d5a-91b8-f03fab4994af" value="/sessions/ae626b8f-82fd-4a2e-a478-dfd28df4659a" />
         <entry key="c40a4a6d-1006-40e2-9e22-7395ef2861ce" value="/sessions/2c8517aa-eadf-4f7c-81b3-cf978ed64ece" />
       </map>
     </option>
     <option name="sessionTitles">
       <map>
         <entry key="11f43ec3-fe4b-4830-a2ab-23c0cba1a7c4" value="LineStorageTest run button missing" />
+        <entry key="89d19546-44ae-4d5a-91b8-f03fab4994af" value="GradesReaderTest unit and integration tests" />
         <entry key="c40a4a6d-1006-40e2-9e22-7395ef2861ce" value="גישה לכל הקבצים" />
       </map>
     </option>

@@ -6,9 +6,11 @@ interface LineStorageFactory {
 }
 
 class InMemoryLineStorageFactory @Inject constructor(): LineStorageFactory {
-    val storages = mutableMapOf<String, LineStorage>()
 
-    override fun open(fileName: String): LineStorage =
-        storages.getOrPut(fileName) { InMemoryLineStorage() }
+    override fun open(fileName: String): LineStorage = InMemoryLineStorage()
+
 
 }
+
+
+

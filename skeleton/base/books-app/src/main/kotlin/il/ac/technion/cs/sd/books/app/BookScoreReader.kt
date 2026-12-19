@@ -63,7 +63,10 @@ interface BookScoreReader {
 
 
 
-class BookScoreReaderImpl @Inject constructor(private val factory: LineStorageFactory): BookScoreReader {
+class BookScoreReaderImpl @Inject constructor(
+    private val revieweTable
+): BookScoreReader {
+
     override fun gaveReview(reviewerId: String, bookId: String): Boolean = TODO("IMPLEMENT")
     override fun getScore(reviewerId: String, bookId: String): Int? = TODO("IMPLEMENT")
     override fun getReviewedBooks(reviewerId: String): List<String> = TODO("IMPLEMENT")

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="il.ac.technion.cs.sd.app.GradesReaderTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-12-19T12:33:38" hostname="Liad" time="1.561">
+  <properties/>
+  <testcase name="getGrade returns null when the bucket is empty()" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.78"/>
+  <testcase name="getGrade looks in exactly one bucket and looks it up once()" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.059"/>
+  <testcase name="getGrade looks in the same bucket that setGrade wrote to()" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.056"/>
+  <testcase name="getGrade treats IDs that differ only by leading zeros as different students()" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.019"/>
+  <testcase name="getGrade does not match an ID that is only a prefix or suffix of a saved ID()" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.019"/>
+  <testcase name="getGrade returns a grade of 0" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.072"/>
+  <testcase name="getGrade returns a grade of 7" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.025"/>
+  <testcase name="getGrade returns a grade of 56" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.014"/>
+  <testcase name="getGrade returns a grade of 100" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.022"/>
+  <testcase name="getGrade returns a grade of 999" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.025"/>
+  <testcase name="getGrade returns null when the bucket holds only other students()" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.021"/>
+  <testcase name="setGrade appends one line and updates nothing when the student is new()" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.027"/>
+  <testcase name="setGrade does not overwrite a student whose ID only starts with the new ID()" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.038"/>
+  <testcase name="getGrade returns null when the student's bucket was never created()" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.005"/>
+  <testcase name="getGrade can read back the line that setGrade wrote()" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.022"/>
+  <testcase name="getGrade finds students at the start, middle and end of a bucket()" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.018"/>
+  <testcase name="setGrade opens exactly one bucket and opens it once()" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.021"/>
+  <testcase name="getGrade never creates a bucket or changes stored data()" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.026"/>
+  <testcase name="getGrade returns the grade of a saved student()" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.023"/>
+  <testcase name="setGrade updates only the student's own line when the student already exists()" classname="il.ac.technion.cs.sd.app.GradesReaderTest" time="0.068"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (/root/.sdkman/candidates/java/21.0.2-graal/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.14.17/e3c251a39dc90badaf71c83427ba46840f219d8d/byte-buddy-agent-1.14.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

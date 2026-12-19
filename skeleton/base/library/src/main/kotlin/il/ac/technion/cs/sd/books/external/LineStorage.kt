@@ -4,9 +4,11 @@ interface LineStorage {
     fun appendLine(line: String)
     fun read(lineNumber: Int): String
     fun numberOfLines(): Int
+    fun asSequence(): Sequence<String>
+    fun update(lineNumber: Int, line: String)
 }
 
-class InMemoryLineStorage  : LineStorage {
+class InMemoryLineStorage()  : LineStorage {
     private val storage = mutableListOf<String>()
 
     override fun appendLine(line: String) {
@@ -20,4 +22,12 @@ class InMemoryLineStorage  : LineStorage {
     override fun read(lineNumber: Int): String {
         return storage[lineNumber]
     }
+
+    override fun update(lineNumber: Int, line: String){
+        storage[lineNumber] = line
+    }
+
+    override fun asSequence(): Sequence<String> =
+        storage.asSequence()
+
 }
