@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="il.ac.technion.cs.sd.app.GradesTimingTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-19T17:54:13" hostname="Liad" time="4.905">
+  <properties/>
+  <testcase name="getGrade stays within 10 seconds with one million students()" classname="il.ac.technion.cs.sd.app.GradesTimingTest" time="4.905">
+    <failure message="org.opentest4j.AssertionFailedError: getGrade(100000000) took 100000001 ms, the limit is 10000 ms ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: getGrade(100000000) took 100000001 ms, the limit is 10000 ms ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at app//org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at app//org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at app//org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at app//il.ac.technion.cs.sd.app.GradesTimingTest.getGradeWithinLimit(GradesTimingTest.kt:24)
+	at app//il.ac.technion.cs.sd.app.GradesTimingTest.getGrade stays within 10 seconds with one million students(GradesTimingTest.kt:35)
+	at java.base@21.0.2/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.2/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.2/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

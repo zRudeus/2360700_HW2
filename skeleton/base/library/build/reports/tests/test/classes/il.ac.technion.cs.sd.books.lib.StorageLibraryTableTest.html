@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - StorageLibraryTableTest</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<h1>StorageLibraryTableTest</h1>
+<div class="breadcrumbs">
+<a href="../index.html">all</a> &gt; 
+<a href="../packages/il.ac.technion.cs.sd.books.lib.html">il.ac.technion.cs.sd.books.lib</a> &gt; StorageLibraryTableTest</div>
+<div id="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox" id="tests">
+<div class="counter">5</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="failures">
+<div class="counter">2</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="ignored">
+<div class="counter">0</div>
+<p>ignored</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="duration">
+<div class="counter">0.113s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox failures" id="successRate">
+<div class="percent">60%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div id="tabs">
+<ul class="tabLinks">
+<li>
+<a href="#tab0">Failed tests</a>
+</li>
+<li>
+<a href="#tab1">Tests</a>
+</li>
+<li>
+<a href="#tab2">Standard error</a>
+</li>
+</ul>
+<div id="tab0" class="tab">
+<h2>Failed tests</h2>
+<div class="test">
+<a name="openIfExists finds nothing in a library with no files()"></a>
+<h3 class="failures">openIfExists finds nothing in a library with no files()</h3>
+<span class="code">
+<pre>io.mockk.MockKException: no answer found for LineStorageFactory(#15).openIfExists(aa) among the configured answers: (LineStorageFactory(#15).open(any())))
+	at app//io.mockk.impl.stub.MockKStub.defaultAnswer(MockKStub.kt:93)
+	at app//io.mockk.impl.stub.MockKStub.answer(MockKStub.kt:44)
+	at app//io.mockk.impl.recording.states.AnsweringState.call(AnsweringState.kt:16)
+	at app//io.mockk.impl.recording.CommonCallRecorder.call(CommonCallRecorder.kt:53)
+	at app//io.mockk.impl.stub.MockKStub.handleInvocation(MockKStub.kt:271)
+	at app//io.mockk.impl.instantiation.JvmMockFactoryHelper$mockHandler$1.invocation(JvmMockFactoryHelper.kt:25)
+	at app//io.mockk.proxy.jvm.advice.Interceptor.call(Interceptor.kt:21)
+	at app//io.mockk.proxy.jvm.advice.BaseAdvice.handle(BaseAdvice.kt:42)
+	at app//io.mockk.proxy.jvm.advice.jvm.JvmMockKProxyInterceptor.interceptNoSuper(JvmMockKProxyInterceptor.java:44)
+	at app//il.ac.technion.cs.sd.books.external.LineStorageFactory$Subclass0.openIfExists(Unknown Source)
+	at app//il.ac.technion.cs.sd.books.lib.StorageLibraryTable.openIfExists(StorageLibrary.kt:25)
+	at app//il.ac.technion.cs.sd.books.lib.StorageLibraryTableTest.openIfExists finds nothing in a library with no files(StorageLibraryTableTest.kt:58)
+	at java.base@21.0.2/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.2/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.2/java.util.ArrayList.forEach(ArrayList.java:1596)
+</pre>
+</span>
+</div>
+<div class="test">
+<a name="openIfExists returns null for a file that was never opened and does not create it()"></a>
+<h3 class="failures">openIfExists returns null for a file that was never opened and does not create it()</h3>
+<span class="code">
+<pre>io.mockk.MockKException: no answer found for LineStorageFactory(#17).openIfExists(bb) among the configured answers: (LineStorageFactory(#17).open(any())))
+	at app//io.mockk.impl.stub.MockKStub.defaultAnswer(MockKStub.kt:93)
+	at app//io.mockk.impl.stub.MockKStub.answer(MockKStub.kt:44)
+	at app//io.mockk.impl.recording.states.AnsweringState.call(AnsweringState.kt:16)
+	at app//io.mockk.impl.recording.CommonCallRecorder.call(CommonCallRecorder.kt:53)
+	at app//io.mockk.impl.stub.MockKStub.handleInvocation(MockKStub.kt:271)
+	at app//io.mockk.impl.instantiation.JvmMockFactoryHelper$mockHandler$1.invocation(JvmMockFactoryHelper.kt:25)
+	at app//io.mockk.proxy.jvm.advice.Interceptor.call(Interceptor.kt:21)
+	at app//io.mockk.proxy.jvm.advice.BaseAdvice.handle(BaseAdvice.kt:42)
+	at app//io.mockk.proxy.jvm.advice.jvm.JvmMockKProxyInterceptor.interceptNoSuper(JvmMockKProxyInterceptor.java:44)
+	at app//il.ac.technion.cs.sd.books.external.LineStorageFactory$Subclass0.openIfExists(Unknown Source)
+	at app//il.ac.technion.cs.sd.books.lib.StorageLibraryTable.openIfExists(StorageLibrary.kt:25)
+	at app//il.ac.technion.cs.sd.books.lib.StorageLibraryTableTest.openIfExists returns null for a file that was never opened and does not create it(StorageLibraryTableTest.kt:52)
+	at java.base@21.0.2/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.2/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.2/java.util.ArrayList.forEach(ArrayList.java:1596)
+</pre>
+</span>
+</div>
+</div>
+<div id="tab1" class="tab">
+<h2>Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Duration</th>
+<th>Result</th>
+</tr>
+</thead>
+<tr>
+<td class="failures">openIfExists finds nothing in a library with no files()</td>
+<td class="failures">0.022s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="success">openIfExists returns an already open file without opening it again()</td>
+<td class="success">0.072s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="failures">openIfExists returns null for a file that was never opened and does not create it()</td>
+<td class="failures">0.006s</td>
+<td class="failures">failed</td>
+</tr>
+<tr>
+<td class="success">opening the same file twice returns the same storage and calls the factory once()</td>
+<td class="success">0.005s</td>
+<td class="success">passed</td>
+</tr>
+<tr>
+<td class="success">opening two different files opens each of them once()</td>
+<td class="success">0.008s</td>
+<td class="success">passed</td>
+</tr>
+</table>
+</div>
+<div id="tab2" class="tab">
+<h2>Standard error</h2>
+<span class="code">
+<pre>WARNING: A Java agent has been loaded dynamically (/root/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.14.17/e3c251a39dc90badaf71c83427ba46840f219d8d/byte-buddy-agent-1.14.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+</pre>
+</span>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="http://www.gradle.org">Gradle 8.10</a> at Dec 19, 2026, 7:55:20 PM</p>
+</div>
+</div>
+</body>
+</html>

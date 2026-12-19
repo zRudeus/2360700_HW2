@@ -29,5 +29,5 @@ class InMemoryLineStorage()  : LineStorage {
 
     override fun asSequence(): Sequence<String> =
         storage.asSequence()
-
 }
+

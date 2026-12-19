@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="il.ac.technion.cs.sd.books.test.ExampleTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-19T17:54:53" hostname="Liad" time="0.905">
+  <properties/>
+  <testcase name="simple example test()" classname="il.ac.technion.cs.sd.books.test.ExampleTest" time="0.905"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

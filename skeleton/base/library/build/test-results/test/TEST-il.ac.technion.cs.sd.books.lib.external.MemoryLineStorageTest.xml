@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="il.ac.technion.cs.sd.books.lib.external.MemoryLineStorageTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-19T17:55:18" hostname="Liad" time="0.067">
+  <properties/>
+  <testcase name="asSequence returns all lines in the order they were appended()" classname="il.ac.technion.cs.sd.books.lib.external.MemoryLineStorageTest" time="0.012"/>
+  <testcase name="check the storage can save more then one item()" classname="il.ac.technion.cs.sd.books.lib.external.MemoryLineStorageTest" time="0.001"/>
+  <testcase name="update replaces only the given line()" classname="il.ac.technion.cs.sd.books.lib.external.MemoryLineStorageTest" time="0.002"/>
+  <testcase name="read should return the correct line()" classname="il.ac.technion.cs.sd.books.lib.external.MemoryLineStorageTest" time="0.002"/>
+  <testcase name="empty storage should throw IndexOutOfBoundsException()" classname="il.ac.technion.cs.sd.books.lib.external.MemoryLineStorageTest" time="0.006"/>
+  <testcase name="updating a line that does not exist should throw IndexOutOfBoundsException()" classname="il.ac.technion.cs.sd.books.lib.external.MemoryLineStorageTest" time="0.004"/>
+  <testcase name="numberOfLines counts the appended lines()" classname="il.ac.technion.cs.sd.books.lib.external.MemoryLineStorageTest" time="0.012"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -5,8 +5,8 @@ import il.ac.technion.cs.sd.books.external.LineStorageFactory
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
-import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotSame
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
 
@@ -15,6 +15,7 @@ class StorageLibraryTableTest {
     private val factory = mockk<LineStorageFactory> {
         every { open(any()) } answers { mockk<LineStorage>() }
     }
+
     private val library = StorageLibraryTable(factory)
 
     @Test
@@ -40,7 +41,21 @@ class StorageLibraryTableTest {
     fun `openIfExists returns an already open file without opening it again`() {
         val opened = library.open("aa")
 
-        assertEquals(opened, library.openIfExists("aa"))
+        assertSame(opened, library.openIfExists("aa"))
         verify(exactly = 1) { factory.open("aa") }
+    }
+
+    @Test
+    fun `openIfExists returns null for a file that was never opened and does not create it`() {
+        library.open("aa")
+
+        assertNull(library.openIfExists("bb"))
+        verify(exactly = 0) { factory.open("bb") }
+    }
+
+    @Test
+    fun `openIfExists finds nothing in a library with no files`() {
+        assertNull(library.openIfExists("aa"))
+        verify(exactly = 0) { factory.open(any()) }
     }
 }

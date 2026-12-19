@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="il.ac.technion.cs.sd.books.external.MemoryLineStorageTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-19T08:41:37" hostname="Liad" time="0.048">
-  <properties/>
-  <testcase name="check the storage can save more then one item()" classname="il.ac.technion.cs.sd.books.external.MemoryLineStorageTest" time="0.033"/>
-  <testcase name="read should return the correct line()" classname="il.ac.technion.cs.sd.books.external.MemoryLineStorageTest" time="0.002"/>
-  <testcase name="empty storage should throw IndexOutOfBoundsException()" classname="il.ac.technion.cs.sd.books.external.MemoryLineStorageTest" time="0.007"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

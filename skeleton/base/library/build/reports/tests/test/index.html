@@ -20,13 +20,13 @@
 <tr>
 <td>
 <div class="infoBox" id="tests">
-<div class="counter">3</div>
+<div class="counter">25</div>
 <p>tests</p>
 </div>
 </td>
 <td>
 <div class="infoBox" id="failures">
-<div class="counter">0</div>
+<div class="counter">4</div>
 <p>failures</p>
 </div>
 </td>
@@ -38,7 +38,7 @@
 </td>
 <td>
 <div class="infoBox" id="duration">
-<div class="counter">0.042s</div>
+<div class="counter">1.989s</div>
 <p>duration</p>
 </div>
 </td>
@@ -47,8 +47,8 @@
 </div>
 </td>
 <td>
-<div class="infoBox success" id="successRate">
-<div class="percent">100%</div>
+<div class="infoBox failures" id="successRate">
+<div class="percent">84%</div>
 <p>successful</p>
 </div>
 </td>
@@ -58,13 +58,37 @@
 <div id="tabs">
 <ul class="tabLinks">
 <li>
-<a href="#tab0">Packages</a>
+<a href="#tab0">Failed tests</a>
 </li>
 <li>
-<a href="#tab1">Classes</a>
+<a href="#tab1">Packages</a>
+</li>
+<li>
+<a href="#tab2">Classes</a>
 </li>
 </ul>
 <div id="tab0" class="tab">
+<h2>Failed tests</h2>
+<ul class="linkList">
+<li>
+<a href="classes/il.ac.technion.cs.sd.books.lib.StorageLibraryTableTest.html">StorageLibraryTableTest</a>.
+<a href="classes/il.ac.technion.cs.sd.books.lib.StorageLibraryTableTest.html#openIfExists finds nothing in a library with no files()">openIfExists finds nothing in a library with no files()</a>
+</li>
+<li>
+<a href="classes/il.ac.technion.cs.sd.books.lib.StorageLibraryTableTest.html">StorageLibraryTableTest</a>.
+<a href="classes/il.ac.technion.cs.sd.books.lib.StorageLibraryTableTest.html#openIfExists returns null for a file that was never opened and does not create it()">openIfExists returns null for a file that was never opened and does not create it()</a>
+</li>
+<li>
+<a href="classes/il.ac.technion.cs.sd.books.lib.external.StorageInterfacesTest.html">StorageInterfacesTest</a>.
+<a href="classes/il.ac.technion.cs.sd.books.lib.external.StorageInterfacesTest.html#LineStorage has only the operations defined in the assignment()">LineStorage has only the operations defined in the assignment()</a>
+</li>
+<li>
+<a href="classes/il.ac.technion.cs.sd.books.lib.external.StorageInterfacesTest.html">StorageInterfacesTest</a>.
+<a href="classes/il.ac.technion.cs.sd.books.lib.external.StorageInterfacesTest.html#LineStorageFactory has only the operation defined in the assignment()">LineStorageFactory has only the operation defined in the assignment()</a>
+</li>
+</ul>
+</div>
+<div id="tab1" class="tab">
 <h2>Packages</h2>
 <table>
 <thead>
@@ -79,19 +103,29 @@
 </thead>
 <tbody>
 <tr>
-<td class="success">
-<a href="packages/il.ac.technion.cs.sd.books.external.html">il.ac.technion.cs.sd.books.external</a>
+<td class="failures">
+<a href="packages/il.ac.technion.cs.sd.books.lib.html">il.ac.technion.cs.sd.books.lib</a>
 </td>
-<td>3</td>
+<td>10</td>
+<td>2</td>
 <td>0</td>
+<td>0.566s</td>
+<td class="failures">80%</td>
+</tr>
+<tr>
+<td class="failures">
+<a href="packages/il.ac.technion.cs.sd.books.lib.external.html">il.ac.technion.cs.sd.books.lib.external</a>
+</td>
+<td>15</td>
+<td>2</td>
 <td>0</td>
-<td>0.042s</td>
-<td class="success">100%</td>
+<td>1.423s</td>
+<td class="failures">86%</td>
 </tr>
 </tbody>
 </table>
 </div>
-<div id="tab1" class="tab">
+<div id="tab2" class="tab">
 <h2>Classes</h2>
 <table>
 <thead>
@@ -107,13 +141,63 @@
 <tbody>
 <tr>
 <td class="success">
-<a href="classes/il.ac.technion.cs.sd.books.external.MemoryLineStorageTest.html">il.ac.technion.cs.sd.books.external.MemoryLineStorageTest</a>
+<a href="classes/il.ac.technion.cs.sd.books.lib.PutTest.html">il.ac.technion.cs.sd.books.lib.PutTest</a>
+</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>0.453s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="failures">
+<a href="classes/il.ac.technion.cs.sd.books.lib.StorageLibraryTableTest.html">il.ac.technion.cs.sd.books.lib.StorageLibraryTableTest</a>
+</td>
+<td>5</td>
+<td>2</td>
+<td>0</td>
+<td>0.113s</td>
+<td class="failures">60%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/il.ac.technion.cs.sd.books.lib.external.LineStorageFactoryTest.html">il.ac.technion.cs.sd.books.lib.external.LineStorageFactoryTest</a>
 </td>
 <td>3</td>
 <td>0</td>
 <td>0</td>
-<td>0.042s</td>
+<td>0.007s</td>
 <td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/il.ac.technion.cs.sd.books.lib.external.LineStorageModuleTest.html">il.ac.technion.cs.sd.books.lib.external.LineStorageModuleTest</a>
+</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>1.353s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="classes/il.ac.technion.cs.sd.books.lib.external.MemoryLineStorageTest.html">il.ac.technion.cs.sd.books.lib.external.MemoryLineStorageTest</a>
+</td>
+<td>7</td>
+<td>0</td>
+<td>0</td>
+<td>0.039s</td>
+<td class="success">100%</td>
+</tr>
+<tr>
+<td class="failures">
+<a href="classes/il.ac.technion.cs.sd.books.lib.external.StorageInterfacesTest.html">il.ac.technion.cs.sd.books.lib.external.StorageInterfacesTest</a>
+</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>0.024s</td>
+<td class="failures">0%</td>
 </tr>
 </tbody>
 </table>
@@ -126,7 +210,7 @@
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="http://www.gradle.org">Gradle 8.10</a> at Dec 19, 2026, 10:41:38 AM</p>
+<a href="http://www.gradle.org">Gradle 8.10</a> at Dec 19, 2026, 7:55:20 PM</p>
 </div>
 </div>
 </body>

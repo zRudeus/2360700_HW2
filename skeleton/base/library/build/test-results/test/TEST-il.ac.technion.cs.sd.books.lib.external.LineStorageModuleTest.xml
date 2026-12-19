@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="il.ac.technion.cs.sd.books.lib.external.LineStorageModuleTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-19T17:55:16" hostname="Liad" time="1.359">
+  <properties/>
+  <testcase name="different injectors do not share files()" classname="il.ac.technion.cs.sd.books.lib.external.LineStorageModuleTest" time="1.326"/>
+  <testcase name="the storage factory is shared()" classname="il.ac.technion.cs.sd.books.lib.external.LineStorageModuleTest" time="0.018"/>
+  <testcase name="the injected factory opens files that keep their lines()" classname="il.ac.technion.cs.sd.books.lib.external.LineStorageModuleTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

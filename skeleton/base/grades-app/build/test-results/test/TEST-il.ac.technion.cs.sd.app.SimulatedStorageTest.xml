@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="il.ac.technion.cs.sd.app.SimulatedStorageTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-19T17:54:19" hostname="Liad" time="0.029">
+  <properties/>
+  <testcase name="open takes 100 ms for every file that was already created()" classname="il.ac.technion.cs.sd.app.SimulatedStorageTest" time="0.024"/>
+  <testcase name="numberOfLines takes 100 ms()" classname="il.ac.technion.cs.sd.app.SimulatedStorageTest" time="0.002"/>
+  <testcase name="read takes 1 ms per character and append is immediate()" classname="il.ac.technion.cs.sd.app.SimulatedStorageTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

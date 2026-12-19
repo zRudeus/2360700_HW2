@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="il.ac.technion.cs.sd.books.app.BookScoreReaderTest" tests="14" skipped="0" failures="1" errors="0" timestamp="2026-12-19T18:01:00" hostname="Liad" time="0.641">
+  <properties/>
+  <testcase name="getAllReviewsByReviewer maps each book to the reviewer's score()" classname="il.ac.technion.cs.sd.books.app.BookScoreReaderTest" time="0.196"/>
+  <testcase name="getAverageScoreForReviewer is not rounded()" classname="il.ac.technion.cs.sd.books.app.BookScoreReaderTest" time="0.015"/>
+  <testcase name="queries about a reviewer who does not exist return nothing()" classname="il.ac.technion.cs.sd.books.app.BookScoreReaderTest" time="0.006"/>
+  <testcase name="getScore returns null when there is no such review, reviewer or book()" classname="il.ac.technion.cs.sd.books.app.BookScoreReaderTest" time="0.013"/>
+  <testcase name="getReviewers returns the reviewers sorted()" classname="il.ac.technion.cs.sd.books.app.BookScoreReaderTest" time="0.007"/>
+  <testcase name="IDs that only start with the requested ID do not match()" classname="il.ac.technion.cs.sd.books.app.BookScoreReaderTest" time="0.017"/>
+  <testcase name="queries about a book that does not exist return nothing()" classname="il.ac.technion.cs.sd.books.app.BookScoreReaderTest" time="0.003"/>
+  <testcase name="getReviewsForBook maps each reviewer to the score they gave()" classname="il.ac.technion.cs.sd.books.app.BookScoreReaderTest" time="0.003"/>
+  <testcase name="gaveReview is true only for a book the reviewer reviewed()" classname="il.ac.technion.cs.sd.books.app.BookScoreReaderTest" time="0.012"/>
+  <testcase name="getAverageScoreForReviewer is null for a reviewer who exists without reviews()" classname="il.ac.technion.cs.sd.books.app.BookScoreReaderTest" time="0.071">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;null&gt; but was: &lt;NaN&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;null&gt; but was: &lt;NaN&gt;
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at app//org.junit.jupiter.api.AssertNull.failNotNull(AssertNull.java:50)
+	at app//org.junit.jupiter.api.AssertNull.assertNull(AssertNull.java:35)
+	at app//org.junit.jupiter.api.AssertNull.assertNull(AssertNull.java:30)
+	at app//org.junit.jupiter.api.Assertions.assertNull(Assertions.java:279)
+	at app//il.ac.technion.cs.sd.books.app.BookScoreReaderTest.getAverageScoreForReviewer is null for a reviewer who exists without reviews(BookScoreReaderTest.kt:117)
+	at java.base@21.0.2/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.2/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.2/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="getAverageScoreForBook is not rounded()" classname="il.ac.technion.cs.sd.books.app.BookScoreReaderTest" time="0.003"/>
+  <testcase name="getReviewedBooks returns the books sorted()" classname="il.ac.technion.cs.sd.books.app.BookScoreReaderTest" time="0.003"/>
+  <testcase name="getScore returns the score of the requested book()" classname="il.ac.technion.cs.sd.books.app.BookScoreReaderTest" time="0.011"/>
+  <testcase name="gaveReview is false when the reviewer or the book does not exist()" classname="il.ac.technion.cs.sd.books.app.BookScoreReaderTest" time="0.011"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (/root/.sdkman/candidates/java/21.0.2-graal/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.14.17/e3c251a39dc90badaf71c83427ba46840f219d8d/byte-buddy-agent-1.14.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

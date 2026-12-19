@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="il.ac.technion.cs.sd.test.ExampleTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-19T17:53:44" hostname="Liad" time="0.734">
+  <properties/>
+  <testcase name="small file should return null()" classname="il.ac.technion.cs.sd.test.ExampleTest" time="0.666"/>
+  <testcase name="large file should return grade()" classname="il.ac.technion.cs.sd.test.ExampleTest" time="0.042"/>
+  <testcase name="small file should return grade()" classname="il.ac.technion.cs.sd.test.ExampleTest" time="0.021"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

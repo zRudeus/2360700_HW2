@@ -8,7 +8,10 @@
       "Bash(./zip_and_check.sh submission *)",
       "Bash(unzip -l submission.zip)",
       "Bash(./zip_and_check.sh)",
-      "Bash(echo \"exit=$?\")"
+      "Bash(echo \"exit=$?\")",
+      "Bash(xargs ls -la)",
+      "Bash(xargs -d '\\\\n' ls -la)",
+      "Bash(awk '{print $5,$9,$10,$11}')"
     ]
   }
 }

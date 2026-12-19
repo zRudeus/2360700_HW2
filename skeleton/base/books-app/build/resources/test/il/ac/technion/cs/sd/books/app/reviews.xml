@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Root>
+  <!-- dana reviews twice, and changes the score of Dune -->
+  <Reviewer Id="dana">
+    <Review>
+      <Id>Dune</Id>
+      <Score>4</Score>
+    </Review>
+    <Review>
+      <Id>Emma</Id>
+      <Score>10</Score>
+    </Review>
+  </Reviewer>
+  <Reviewer Id="avi">
+    <Review>
+      <Id>Dune</Id>
+      <Score>1</Score>
+    </Review>
+  </Reviewer>
+  <Reviewer Id="lurker"/>
+  <Reviewer Id="dana">
+    <Review>
+      <Id>Dune</Id>
+      <Score>8</Score>
+    </Review>
+    <Review>
+      <Id>1984</Id>
+      <Score>7</Score>
+    </Review>
+  </Reviewer>
+</Root>

@@ -1,26 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ClaudeCodeEditorTabs">
-    <option name="activeSessionId" value="89d19546-44ae-4d5a-91b8-f03fab4994af" />
+    <option name="activeSessionId" value="09c6fa8b-d70f-4e67-9d5e-1947c0fd64b2" />
     <option name="openSessionIds">
       <list>
         <option value="c40a4a6d-1006-40e2-9e22-7395ef2861ce" />
         <option value="11f43ec3-fe4b-4830-a2ab-23c0cba1a7c4" />
         <option value="89d19546-44ae-4d5a-91b8-f03fab4994af" />
+        <option value="5b9881d4-9bcc-4ca1-8be9-0a5ab3ab5bdc" />
+        <option value="fe9bdff4-a4ab-475d-b8b6-ea5cb41e68d5" />
+        <option value="e636aa44-97ca-4a5b-a036-a226c1c2331c" />
+        <option value="8b2aecbf-746d-4967-898f-d9ec55f773e8" />
+        <option value="09c6fa8b-d70f-4e67-9d5e-1947c0fd64b2" />
       </list>
     </option>
     <option name="sessionPaths">
       <map>
+        <entry key="09c6fa8b-d70f-4e67-9d5e-1947c0fd64b2" value="/sessions/9c95389d-35fc-4ced-959b-442608a8eea5" />
         <entry key="11f43ec3-fe4b-4830-a2ab-23c0cba1a7c4" value="/sessions/3408ad6d-914c-4a80-9011-ff23650cc504" />
+        <entry key="5b9881d4-9bcc-4ca1-8be9-0a5ab3ab5bdc" value="/sessions/9ae6bbf9-7fab-4f90-ba79-50579c98edd2" />
         <entry key="89d19546-44ae-4d5a-91b8-f03fab4994af" value="/sessions/ae626b8f-82fd-4a2e-a478-dfd28df4659a" />
+        <entry key="8b2aecbf-746d-4967-898f-d9ec55f773e8" value="/sessions/9c95389d-35fc-4ced-959b-442608a8eea5" />
         <entry key="c40a4a6d-1006-40e2-9e22-7395ef2861ce" value="/sessions/2c8517aa-eadf-4f7c-81b3-cf978ed64ece" />
+        <entry key="e636aa44-97ca-4a5b-a036-a226c1c2331c" value="/sessions/9ae6bbf9-7fab-4f90-ba79-50579c98edd2" />
+        <entry key="fe9bdff4-a4ab-475d-b8b6-ea5cb41e68d5" value="/sessions/9ae6bbf9-7fab-4f90-ba79-50579c98edd2" />
       </map>
     </option>
     <option name="sessionTitles">
       <map>
+        <entry key="09c6fa8b-d70f-4e67-9d5e-1947c0fd64b2" value="GradesTimingTest" />
         <entry key="11f43ec3-fe4b-4830-a2ab-23c0cba1a7c4" value="LineStorageTest run button missing" />
+        <entry key="5b9881d4-9bcc-4ca1-8be9-0a5ab3ab5bdc" value="[Request interrupted by user for tool use]" />
         <entry key="89d19546-44ae-4d5a-91b8-f03fab4994af" value="GradesReaderTest unit and integration tests" />
+        <entry key="8b2aecbf-746d-4967-898f-d9ec55f773e8" value="GradesTimingTest" />
         <entry key="c40a4a6d-1006-40e2-9e22-7395ef2861ce" value="גישה לכל הקבצים" />
+        <entry key="e636aa44-97ca-4a5b-a036-a226c1c2331c" value="[Request interrupted by user for tool use]" />
+        <entry key="fe9bdff4-a4ab-475d-b8b6-ea5cb41e68d5" value="[Request interrupted by user for tool use]" />
       </map>
     </option>
   </component>

@@ -1,6 +1,9 @@
 package il.ac.technion.cs.sd.books.app
 import il.ac.technion.cs.sd.books.external.LineStorageFactory
 import com.google.inject.Inject
+import com.google.inject.name.Named
+import il.ac.technion.cs.sd.books.lib.StorageLibrary
+
 /**
  * This class will only be instantiated by kotlin-guice after
  * BookScoreInitializer.setup() has been called
@@ -64,15 +67,71 @@ interface BookScoreReader {
 
 
 class BookScoreReaderImpl @Inject constructor(
-    private val revieweTable
-): BookScoreReader {
+    @Named("reviewsToBooks")
+    private val reviewsToBooks: StorageLibrary,
 
-    override fun gaveReview(reviewerId: String, bookId: String): Boolean = TODO("IMPLEMENT")
-    override fun getScore(reviewerId: String, bookId: String): Int? = TODO("IMPLEMENT")
-    override fun getReviewedBooks(reviewerId: String): List<String> = TODO("IMPLEMENT")
-    override fun getAllReviewsByReviewer(reviewerId: String): Map<String, Int> = TODO("IMPLEMENT")
-    override fun getAverageScoreForReviewer(reviewerId: String): Double? = TODO("IMPLEMENT")
-    override fun getReviewers(bookId: String): List<String> = TODO("IMPLEMENT")
-    override fun getReviewsForBook(bookId: String): Map<String, Int> = TODO("IMPLEMENT")
-    override fun getAverageScoreForBook(bookId: String): Double? = TODO("IMPLEMENT")
+    @Named("booksToReviews")
+    private val booksToReviews: StorageLibrary
+) : BookScoreReader{
+
+    override fun gaveReview(reviewerId: String, bookId: String): Boolean =
+        reviewsToBooks.openIfExists(reviewerFile(reviewerId))
+            ?.asSequence()
+            ?.map { it.substringBeforeLast(" ") }
+            ?.any { it == bookId }
+            ?: false
+
+
+    override fun getScore(reviewerId: String, bookId: String): Int? =
+        reviewsToBooks.openIfExists(reviewerFile(reviewerId))
+            ?.asSequence()
+            ?.find{it.substringBeforeLast(" ") == bookId}
+            ?.substringAfterLast(" ")
+            ?.toIntOrNull()
+
+    override fun getReviewedBooks(reviewerId: String): List<String> =
+        reviewsToBooks.openIfExists(reviewerFile(reviewerId))
+            ?.asSequence()
+            ?.map { it.substringBeforeLast(" ") }
+            ?.sorted()
+            ?.toList()
+            .orEmpty()
+
+    override fun getAllReviewsByReviewer(reviewerId: String): Map<String, Int> =
+        reviewsToBooks.openIfExists(reviewerFile(reviewerId))
+            ?.asSequence()
+            ?.associate {
+                it.substringBeforeLast(" ") to it.substringAfterLast(" ").toInt()
+            }
+            .orEmpty()
+
+
+    override fun getAverageScoreForReviewer(reviewerId: String): Double? =
+        reviewsToBooks.openIfExists(reviewerFile(reviewerId))
+            ?.asSequence()
+            ?.map{it.substringAfterLast(" ").toInt()}
+            ?.average()
+
+
+    override fun getReviewers(bookId: String): List<String> =
+        booksToReviews.openIfExists(bookFile(bookId))
+            ?.asSequence()
+            ?.map { it.substringBeforeLast(" ")}
+            ?.sorted()
+            ?.toList()
+            .orEmpty()
+
+    override fun getReviewsForBook(bookId: String): Map<String, Int> =
+        booksToReviews.openIfExists(bookFile(bookId))
+            ?.asSequence()
+            ?.associate {
+                it.substringBeforeLast(" ") to it.substringAfterLast(" ").toInt()
+            }
+            .orEmpty()
+
+    override fun getAverageScoreForBook(bookId: String): Double? =
+        booksToReviews.openIfExists(bookFile(bookId))
+            ?.asSequence()
+            ?.map{it.substringAfterLast(" ").toInt()}
+            ?.average()
 }

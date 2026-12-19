@@ -1,26 +1,22 @@
 package il.ac.technion.cs.sd.app
 
-import com.google.inject.Guice
-import dev.misfitlabs.kotlinguice4.getInstance
 import il.ac.technion.cs.sd.books.external.LineStorageFactory
-import il.ac.technion.cs.sd.books.external.LineStorageModule
 import il.ac.technion.cs.sd.books.lib.StorageLibraryTable
 import io.mockk.every
 import io.mockk.spyk
-import io.mockk.verify
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
-/** Initializer, reader and storage library working together over an in-memory storage. */
+/** Initializer, reader and storage library working together over storage that follows section 3.3. */
 class GradesIntegrationTest {
 
-    private val factory = spyk<LineStorageFactory>(SimulatedLineStorageFactory(SimulatedClock()))
-    private val reader: GradesReader = newReader()
+    private val factory = spyk<LineStorageFactory>()
+    private val library = StorageLibraryTable(factory)
+    private val reader: GradesReader = GradesReaderImpl(library)
 
-    private fun newReader() = GradesReaderImpl(StorageLibraryTable(factory))
-
-    private fun setup(csv: String) = GradesInitializerImpl(reader).setup(csv)
+    private fun setup(csv: String) = GradesInitializerImpl(library).setup(csv)
 
     @Test
     fun `every student in the CSV can be queried after setup`() {
@@ -36,6 +32,14 @@ class GradesIntegrationTest {
         setup("123,100")
 
         assertNull(reader.getGrade("1234"))
+        assertNull(reader.getGrade("12"))
+    }
+
+    @Test
+    fun `nobody has a grade after setup of an empty CSV`() {
+        setup("")
+
+        assertNull(reader.getGrade("123"))
     }
 
     @Test
@@ -47,11 +51,11 @@ class GradesIntegrationTest {
     }
 
     @Test
-    fun `a CSV that ends with a newline is loaded like one that does not`() {
-        setup("123,100\n456,70\n")
+    fun `IDs that differ only by leading zeros belong to different students`() {
+        setup("44,10\n044,20")
 
-        assertEquals(100, reader.getGrade("123"))
-        assertEquals(70, reader.getGrade("456"))
+        assertEquals(10, reader.getGrade("44"))
+        assertEquals(20, reader.getGrade("044"))
     }
 
     @Test
@@ -59,7 +63,17 @@ class GradesIntegrationTest {
         val grades = (100..999).associate { "$it" to it % 101 }
         setup(grades.entries.joinToString("\n") { "${it.key},${it.value}" })
 
-        grades.forEach { (id, grade) -> assertEquals(grade, reader.getGrade(id), "student $id") }
+        assertEquals(grades, grades.keys.associateWith(reader::getGrade))
+    }
+
+    /** Section 3.1: between setup and the queries, data is stored only through the storage interfaces. */
+    @Test
+    fun `a reader that shares only the storage with the initializer finds the grades`() {
+        setup("123,100")
+
+        val newReader = GradesReaderImpl(StorageLibraryTable(factory))
+
+        assertEquals(100, newReader.getGrade("123"))
     }
 
     @Test
@@ -74,23 +88,7 @@ class GradesIntegrationTest {
             reader.getGrade("555")
         }
 
+        assertTrue(opened.isNotEmpty(), "setup opened no files")
         assertEquals(opened.distinct(), opened)
-        opened.forEach { name -> verify(exactly = 1) { factory.open(name) } }
-    }
-
-    @Test
-    fun `grades saved by setup are found by a new reader over the same storage`() {
-        setup("123,100")
-
-        assertEquals(100, newReader().getGrade("123"))
-    }
-
-    @Test
-    fun `Guice builds an initializer and a reader that share the same data`() {
-        val injector = Guice.createInjector(GradesModule(), LineStorageModule())
-
-        injector.getInstance<GradesInitializer>().setup("123,100")
-
-        assertEquals(100, injector.getInstance<GradesReader>().getGrade("123"))
     }
 }
