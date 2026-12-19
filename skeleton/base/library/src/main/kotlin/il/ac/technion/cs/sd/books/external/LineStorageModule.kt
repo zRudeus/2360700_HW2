@@ -5,6 +5,6 @@ import dev.misfitlabs.kotlinguice4.KotlinModule
 
 class LineStorageModule : KotlinModule() {
     override fun configure() {
-        bind<LineStorageFactory>().to<LineStorageFactoryImpl>().`in`<Singleton>()
+        bind<LineStorageFactory>().to<InMemoryLineStorageFactory>().`in`<Singleton>()
     }
 }

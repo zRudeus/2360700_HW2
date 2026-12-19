@@ -1,0 +1,5 @@
+test,total pass,total failed,total timeout,total not run,total skipped,326227352-342743036
+books-test::il.ac.technion.cs.sd.books.test.ExampleTest::simple example test(),0,1,0,0,0,failed
+grades-test::il.ac.technion.cs.sd.test.ExampleTest::large file should return grade(),0,1,0,0,0,failed
+grades-test::il.ac.technion.cs.sd.test.ExampleTest::small file should return grade(),0,1,0,0,0,failed
+grades-test::il.ac.technion.cs.sd.test.ExampleTest::small file should return null(),0,1,0,0,0,failed

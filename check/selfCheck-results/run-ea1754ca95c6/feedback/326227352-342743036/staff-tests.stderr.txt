@@ -1,0 +1,28 @@
+
+3 tests completed, 3 failed
+
+1 test completed, 1 failed
+
+FAILURE: Build completed with 2 failures.
+
+1: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':grades-test:test'.
+> There were failing tests. See the report at: file:///home/liad/Courses/SW_Design/hw2/check/selfCheck-results/run-ea1754ca95c6/build/326227352-342743036/project/grades-test/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights.
+==============================================================================
+
+2: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':books-test:test'.
+> There were failing tests. See the report at: file:///home/liad/Courses/SW_Design/hw2/check/selfCheck-results/run-ea1754ca95c6/build/326227352-342743036/project/books-test/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights.
+==============================================================================
+
+BUILD FAILED in 1m 32s

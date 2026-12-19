@@ -6,7 +6,7 @@ interface LineStorage {
     fun numberOfLines(): Int
 }
 
-class LineStorageImpl : LineStorage {
+class InMemoryLineStorage  : LineStorage {
     private val storage = mutableListOf<String>()
 
     override fun appendLine(line: String) {
