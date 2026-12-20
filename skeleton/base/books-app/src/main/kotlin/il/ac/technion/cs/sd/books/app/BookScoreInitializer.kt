@@ -1,6 +1,7 @@
 package il.ac.technion.cs.sd.books.app
 
 import com.google.inject.Inject
+import com.google.inject.name.Named
 import il.ac.technion.cs.sd.books.lib.StorageLibrary
 import il.ac.technion.cs.sd.books.lib.put
 import java.io.ByteArrayInputStream
@@ -14,8 +15,11 @@ interface BookScoreInitializer {
 }
 
 class BookScoreInitializerImpl @Inject constructor(
-    private val reviewsToBooks : StorageLibrary,
-    private val booksToReviews : StorageLibrary,
+    @Named("reviewsToBooks")
+    private val reviewsToBooks: StorageLibrary,
+
+    @Named("booksToReviews")
+    private val booksToReviews: StorageLibrary,
 ): BookScoreInitializer {
     override fun setup(xmlData: String) {
         val factory = DocumentBuilderFactory.newInstance()
