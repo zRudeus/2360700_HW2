@@ -25,17 +25,9 @@ class SimulatedLineStorageFactory(private val clock: SimulatedClock = SimulatedC
     private val files = mutableMapOf<String, LineStorage>()
 
     override fun open(fileName: String): LineStorage {
-        chargeOpen()
+        clock.advance(100L * files.size)
         return files.getOrPut(fileName) { SimulatedLineStorage(clock) }
     }
-
-    /** Not defined in the assignment; charged like [open]. */
-    override fun openIfExists(fileName: String): LineStorage? {
-        chargeOpen()
-        return files[fileName]
-    }
-
-    private fun chargeOpen() = clock.advance(100L * files.size)
 }
 
 private class SimulatedLineStorage(private val clock: SimulatedClock) : LineStorage {
@@ -53,13 +45,4 @@ private class SimulatedLineStorage(private val clock: SimulatedClock) : LineStor
         return lines.size
     }
 
-    /** Not defined in the assignment; charged as numberOfLines followed by a read of every line used. */
-    override fun asSequence(): Sequence<String> = sequence {
-        for (i in 0 until numberOfLines()) yield(read(i))
-    }
-
-    /** Not defined in the assignment; free, like [appendLine]. */
-    override fun update(lineNumber: Int, line: String) {
-        lines[lineNumber] = line
-    }
 }

@@ -18,12 +18,7 @@ class GradesInitializerImpl @Inject constructor(
         val rows = csvData.lines().filter { it.isNotBlank() }
         for (row in rows) {
             val (id, grade) = row.split(",")
-            val storageLine = storage.open(id)
-            if(storageLine.numberOfLines() == 0){
-                storageLine.appendLine(grade)
-            }else{
-                storageLine.update(0, grade)
-            }
+            put(storage.open(id), id, grade)
         }
     }
 }

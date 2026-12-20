@@ -1,5 +1,6 @@
 package il.ac.technion.cs.sd.books.lib
 
+import il.ac.technion.cs.sd.books.external.InMemoryLineStorage
 import il.ac.technion.cs.sd.books.external.LineStorage
 import il.ac.technion.cs.sd.books.external.LineStorageFactory
 import io.mockk.every
@@ -38,24 +39,19 @@ class StorageLibraryTableTest {
     }
 
     @Test
-    fun `openIfExists returns an already open file without opening it again`() {
-        val opened = library.open("aa")
+    fun `openIfExists returns a file that has lines, opening it once`() {
+        val file = InMemoryLineStorage().apply { appendLine("x") }
+        every { factory.open("aa") } returns file
 
-        assertSame(opened, library.openIfExists("aa"))
+        assertSame(file, library.openIfExists("aa"))
+        assertSame(file, library.openIfExists("aa"))
         verify(exactly = 1) { factory.open("aa") }
     }
 
     @Test
-    fun `openIfExists returns null for a file that was never opened and does not create it`() {
-        library.open("aa")
+    fun `openIfExists returns null for an empty file`() {
+        every { factory.open("aa") } returns InMemoryLineStorage()
 
-        assertNull(library.openIfExists("bb"))
-        verify(exactly = 0) { factory.open("bb") }
-    }
-
-    @Test
-    fun `openIfExists finds nothing in a library with no files`() {
         assertNull(library.openIfExists("aa"))
-        verify(exactly = 0) { factory.open(any()) }
     }
 }

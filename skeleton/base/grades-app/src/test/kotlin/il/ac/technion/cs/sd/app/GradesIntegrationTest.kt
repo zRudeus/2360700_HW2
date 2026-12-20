@@ -1,5 +1,6 @@
 package il.ac.technion.cs.sd.app
 
+import il.ac.technion.cs.sd.books.external.InMemoryLineStorageFactory
 import il.ac.technion.cs.sd.books.external.LineStorageFactory
 import il.ac.technion.cs.sd.books.lib.StorageLibraryTable
 import io.mockk.every
@@ -12,7 +13,7 @@ import org.junit.jupiter.api.Test
 /** Initializer, reader and storage library working together over storage that follows section 3.3. */
 class GradesIntegrationTest {
 
-    private val factory = spyk<LineStorageFactory>()
+    private val factory = spyk<LineStorageFactory>(InMemoryLineStorageFactory())
     private val library = StorageLibraryTable(factory)
     private val reader: GradesReader = GradesReaderImpl(library)
 

@@ -53,31 +53,6 @@ abstract class LineStorageTest {
 
         assertEquals(2, storage.numberOfLines())
     }
-
-    @Test
-    fun `update replaces only the given line`() {
-        listOf("1", "2", "3").forEach(storage::appendLine)
-
-        storage.update(1, "new")
-
-        assertEquals(listOf("1", "new", "3"), (0 until storage.numberOfLines()).map(storage::read))
-    }
-
-    @Test
-    fun `updating a line that does not exist should throw IndexOutOfBoundsException`() {
-        assertThrows(IndexOutOfBoundsException::class.java) {
-            storage.update(0, "new")
-        }
-    }
-
-    @Test
-    fun `asSequence returns all lines in the order they were appended`() {
-        assertEquals(emptyList<String>(), storage.asSequence().toList())
-
-        listOf("b", "a", "b").forEach(storage::appendLine)
-
-        assertEquals(listOf("b", "a", "b"), storage.asSequence().toList())
-    }
 }
 
 

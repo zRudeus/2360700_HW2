@@ -69,4 +69,22 @@ class PutTest {
 
         assertEquals(mapOf("1" to "2", "2" to "3"), values())
     }
+
+    @Test
+    fun `toMap keeps the last value of a key and allows spaces in keys`() {
+        put(file, "a b", "1")
+        put(file, "c", "2")
+        put(file, "a b", "3")
+
+        assertEquals(mapOf("a b" to "3", "c" to "2"), file.toMap())
+    }
+
+    @Test
+    fun `lines returns every line in order and nothing for an empty file`() {
+        assertEquals(emptyList<String>(), file.lines().toList())
+
+        listOf("b", "a", "b").forEach(file::appendLine)
+
+        assertEquals(listOf("b", "a", "b"), file.lines().toList())
+    }
 }

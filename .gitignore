@@ -1,0 +1,12 @@
+# Gradle / Kotlin build output
+build/
+.gradle/
+.kotlin/
+
+# IDE
+.idea/
+*.iml
+
+# Submission archives and selfCheck output
+*.zip
+check/selfCheck-results/

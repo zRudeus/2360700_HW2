@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="il.ac.technion.cs.sd.app.GradesModuleTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-19T17:54:18" hostname="Liad" time="1.172">
-  <properties/>
-  <testcase name="different injectors do not share data()" classname="il.ac.technion.cs.sd.app.GradesModuleTest" time="1.13"/>
-  <testcase name="Guice can build the initializer and the reader()" classname="il.ac.technion.cs.sd.app.GradesModuleTest" time="0.025"/>
-  <testcase name="the injected initializer and reader share the same data()" classname="il.ac.technion.cs.sd.app.GradesModuleTest" time="0.01"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

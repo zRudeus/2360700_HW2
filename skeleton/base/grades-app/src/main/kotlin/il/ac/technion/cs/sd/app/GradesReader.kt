@@ -4,7 +4,7 @@ package il.ac.technion.cs.sd.app
 
 import com.google.inject.Inject
 import il.ac.technion.cs.sd.books.lib.StorageLibrary
-import il.ac.technion.cs.sd.books.external.LineStorage
+import il.ac.technion.cs.sd.books.lib.toMap
 
 /** Request the reader from Guice after calling [GradesInitializer.setup]. */
 interface GradesReader {
@@ -18,6 +18,7 @@ class GradesReaderImpl @Inject constructor(
 
     override fun getGrade(id: String): Int? =
         storage.openIfExists(id)
-            ?.read(0)
+            ?.toMap()
+            ?.get(id)
             ?.toIntOrNull()
 }

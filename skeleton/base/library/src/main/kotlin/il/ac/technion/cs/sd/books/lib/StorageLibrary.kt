@@ -6,9 +6,10 @@ import il.ac.technion.cs.sd.books.external.LineStorageFactory
 
 interface StorageLibrary {
     fun open(fileName: String): LineStorage
+
+    /** The file, or null if nothing was ever written to it. */
     fun openIfExists(fileName: String): LineStorage?
 }
-
 
 class StorageLibraryTable @Inject constructor(
     private val factory: LineStorageFactory
@@ -20,21 +21,19 @@ class StorageLibraryTable @Inject constructor(
     override fun open(fileName: String): LineStorage =
         openFiles.getOrPut(fileName) { factory.open(fileName) }
 
+    // The storage cannot tell a missing file from an empty one, so both count as missing.
     override fun openIfExists(fileName: String): LineStorage? =
-        openFiles[fileName]
-            ?: factory.openIfExists(fileName)?.also { openFiles[fileName] = it }
+        open(fileName).takeIf { it.numberOfLines() > 0 }
 }
 
+/** All lines of the file, in order. */
+fun LineStorage.lines(): Sequence<String> =
+    (0 until numberOfLines()).asSequence().map(::read)
+
 /** Saves a "key value" line. The key may contain spaces, but the value may not. */
-fun put(lineStorage: LineStorage,key : String,value: String) {
-    val data = "$key $value"
-    val numberOfLines = lineStorage.numberOfLines()
-    for(i in (0 until numberOfLines)){
-        val storageKey = lineStorage.read(i).substringBeforeLast(" ")
-        if(storageKey == key){
-            lineStorage.update(i,data)
-            return
-        }
-    }
-    lineStorage.appendLine(data)
-}
+fun put(lineStorage: LineStorage, key: String, value: String) =
+    lineStorage.appendLine("$key $value")
+
+/** The value of every key saved with [put]. If a key was saved several times, the last value counts. */
+fun LineStorage.toMap(): Map<String, String> =
+    lines().associate { it.substringBeforeLast(" ") to it.substringAfterLast(" ") }

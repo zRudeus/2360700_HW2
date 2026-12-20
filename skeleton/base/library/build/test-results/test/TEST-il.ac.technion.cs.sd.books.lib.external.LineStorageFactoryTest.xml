@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="il.ac.technion.cs.sd.books.lib.external.LineStorageFactoryTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-19T17:55:16" hostname="Liad" time="0.011">
-  <properties/>
-  <testcase name="files with different names do not share lines()" classname="il.ac.technion.cs.sd.books.lib.external.LineStorageFactoryTest" time="0.003"/>
-  <testcase name="opening a file again returns the lines that were already written to it()" classname="il.ac.technion.cs.sd.books.lib.external.LineStorageFactoryTest" time="0.002"/>
-  <testcase name="a file is empty when it is opened for the first time()" classname="il.ac.technion.cs.sd.books.lib.external.LineStorageFactoryTest" time="0.002"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>
