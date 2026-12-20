@@ -1,8 +1,10 @@
 package il.ac.technion.cs.sd.app
 
 import com.google.inject.Inject
-import il.ac.technion.cs.sd.books.lib.*
+import il.ac.technion.cs.sd.books.lib.StorageLibrary
+import il.ac.technion.cs.sd.books.lib.writeTable
 
+internal const val GRADES_TABLE = "grades"
 
 /** The tests request one initializer from Guice per test. */
 interface GradesInitializer {
@@ -15,10 +17,11 @@ class GradesInitializerImpl @Inject constructor(
 ) : GradesInitializer {
 
     override fun setup(csvData: String) {
-        val rows = csvData.lines().filter { it.isNotBlank() }
-        for (row in rows) {
+        val grades = mutableMapOf<String, String>()
+        for (row in csvData.lines().filter { it.isNotBlank() }) {
             val (id, grade) = row.split(",")
-            put(storage.open(id), id, grade)
+            grades[id] = grade // a later row replaces an earlier one
         }
+        storage.writeTable(GRADES_TABLE, grades.mapValues { listOf(it.value) })
     }
 }

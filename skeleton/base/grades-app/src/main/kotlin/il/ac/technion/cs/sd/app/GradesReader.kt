@@ -1,10 +1,8 @@
 package il.ac.technion.cs.sd.app
 
-
-
 import com.google.inject.Inject
 import il.ac.technion.cs.sd.books.lib.StorageLibrary
-import il.ac.technion.cs.sd.books.lib.toMap
+import il.ac.technion.cs.sd.books.lib.readTable
 
 /** Request the reader from Guice after calling [GradesInitializer.setup]. */
 interface GradesReader {
@@ -13,12 +11,10 @@ interface GradesReader {
 }
 
 class GradesReaderImpl @Inject constructor(
-    private val storage : StorageLibrary,
-): GradesReader{
+    private val storage: StorageLibrary,
+) : GradesReader {
 
-    override fun getGrade(id: String): Int? =
-        storage.openIfExists(id)
-            ?.toMap()
-            ?.get(id)
-            ?.toIntOrNull()
+    private val grades by lazy { storage.readTable(GRADES_TABLE) }
+
+    override fun getGrade(id: String): Int? = grades[id].firstOrNull()?.toInt()
 }

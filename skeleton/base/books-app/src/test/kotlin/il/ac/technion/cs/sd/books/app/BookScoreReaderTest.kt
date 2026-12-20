@@ -1,37 +1,29 @@
 package il.ac.technion.cs.sd.books.app
 
-import il.ac.technion.cs.sd.books.external.InMemoryLineStorage
-import il.ac.technion.cs.sd.books.external.LineStorage
-import il.ac.technion.cs.sd.books.lib.StorageLibrary
-import il.ac.technion.cs.sd.books.lib.put
-import io.mockk.every
-import io.mockk.mockk
+import il.ac.technion.cs.sd.books.external.InMemoryLineStorageFactory
+import il.ac.technion.cs.sd.books.external.LineStorageFactory
+import il.ac.technion.cs.sd.books.lib.StorageLibraryTable
+import il.ac.technion.cs.sd.books.lib.writeTable
+import io.mockk.spyk
+import io.mockk.verify
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
-/** Unit tests: the two libraries are mocked, and their files are filled with [put], as the initializer does. */
+/** Unit tests: the two tables are written directly, in the form the initializer uses. */
 class BookScoreReaderTest {
 
-    private val reviewerFiles = mutableMapOf<String, LineStorage>()
-    private val bookFiles = mutableMapOf<String, LineStorage>()
-    private val reader: BookScoreReader =
-        BookScoreReaderImpl(libraryOver(reviewerFiles), libraryOver(bookFiles))
+    private val factory = spyk<LineStorageFactory>(InMemoryLineStorageFactory())
+    private val reviewersLibrary = StorageLibraryTable(factory)
+    private val booksLibrary = StorageLibraryTable(factory)
+    private val reader: BookScoreReader = BookScoreReaderImpl(reviewersLibrary, booksLibrary)
 
-    /** The reader may add a prefix to the ID when it chooses a file name. */
-    private fun libraryOver(files: Map<String, LineStorage>): StorageLibrary {
-        fun fileOf(name: String) = files.entries.find { (id, _) -> name.endsWith(id) }?.value
-        return mockk {
-            every { openIfExists(any()) } answers { fileOf(firstArg()) }
-            every { open(any()) } answers { fileOf(firstArg()) ?: InMemoryLineStorage() }
-        }
-    }
-
-    private fun givenReviews(vararg reviews: Review) = reviews.forEach { (reviewer, book, score) ->
-        put(reviewerFiles.getOrPut(reviewer) { InMemoryLineStorage() }, book, "$score")
-        put(bookFiles.getOrPut(book) { InMemoryLineStorage() }, reviewer, "$score")
+    /** Writes the tables once, so call it at most once per test. */
+    private fun givenReviews(vararg reviews: Review) {
+        reviewersLibrary.writeTable(REVIEWER_TABLE, reviews.groupBy({ it.reviewerId }, { "${it.score} ${it.bookId}" }))
+        booksLibrary.writeTable(BOOK_TABLE, reviews.groupBy({ it.bookId }, { "${it.score} ${it.reviewerId}" }))
     }
 
     // ---------- one review ----------
@@ -112,7 +104,7 @@ class BookScoreReaderTest {
 
     @Test
     fun `getAverageScoreForReviewer is null for a reviewer who exists without reviews`() {
-        reviewerFiles["123"] = InMemoryLineStorage()
+        reviewersLibrary.writeTable(REVIEWER_TABLE, mapOf("123" to emptyList()))
 
         assertNull(reader.getAverageScoreForReviewer("123"))
     }
@@ -145,5 +137,27 @@ class BookScoreReaderTest {
         assertEquals(emptyList<String>(), reader.getReviewers("Nobar"))
         assertEquals(emptyMap<String, Int>(), reader.getReviewsForBook("Nobar"))
         assertNull(reader.getAverageScoreForBook("Nobar"))
+    }
+
+    // ---------- storage access ----------
+
+    /** Section 3.6: open is called exactly once per file name, over all the queries. */
+    @Test
+    fun `every query together opens each file once`() {
+        givenReviews(Review("123", "Foobar", 10), Review("456", "Foobar", 1))
+
+        reader.gaveReview("123", "Foobar")
+        reader.getScore("123", "Foobar")
+        reader.getReviewedBooks("123")
+        reader.getAllReviewsByReviewer("999")
+        reader.getAverageScoreForReviewer("123")
+        reader.getReviewers("Foobar")
+        reader.getReviewsForBook("Nobar")
+        reader.getAverageScoreForBook("Foobar")
+
+        for (table in listOf(REVIEWER_TABLE, BOOK_TABLE)) {
+            verify(exactly = 1) { factory.open("$table.keys") }
+            verify(exactly = 1) { factory.open("$table.values") }
+        }
     }
 }

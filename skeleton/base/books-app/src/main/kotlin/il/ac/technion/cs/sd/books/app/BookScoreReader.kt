@@ -2,7 +2,7 @@ package il.ac.technion.cs.sd.books.app
 import com.google.inject.Inject
 import com.google.inject.name.Named
 import il.ac.technion.cs.sd.books.lib.StorageLibrary
-import il.ac.technion.cs.sd.books.lib.toMap
+import il.ac.technion.cs.sd.books.lib.readTable
 
 /**
  * This class will only be instantiated by kotlin-guice after
@@ -74,13 +74,16 @@ class BookScoreReaderImpl @Inject constructor(
     private val booksToReviews: StorageLibrary
 ) : BookScoreReader {
 
-    /** The scores saved in the file, by the ID on the other side of the review. */
-    private fun scores(library: StorageLibrary, fileName: String): Map<String, Int> =
-        library.openIfExists(fileName)?.toMap()?.mapValues { it.value.toInt() }.orEmpty()
+    private val reviewers by lazy { reviewsToBooks.readTable(REVIEWER_TABLE) }
+    private val books by lazy { booksToReviews.readTable(BOOK_TABLE) }
 
-    private fun byReviewer(reviewerId: String) = scores(reviewsToBooks, reviewerFile(reviewerId))
+    /** Turns lines of "score otherId" into a map from the other ID to the score. */
+    private fun scores(lines: List<String>): Map<String, Int> =
+        lines.associate { it.substringAfter(" ") to it.substringBefore(" ").toInt() }
 
-    private fun byBook(bookId: String) = scores(booksToReviews, bookFile(bookId))
+    private fun byReviewer(reviewerId: String) = scores(reviewers[reviewerId])
+
+    private fun byBook(bookId: String) = scores(books[bookId])
 
     override fun gaveReview(reviewerId: String, bookId: String): Boolean =
         bookId in byReviewer(reviewerId)

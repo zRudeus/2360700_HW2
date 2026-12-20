@@ -1,56 +1,51 @@
 package il.ac.technion.cs.sd.app
 
-import il.ac.technion.cs.sd.books.external.InMemoryLineStorage
-import il.ac.technion.cs.sd.books.external.LineStorage
-import il.ac.technion.cs.sd.books.lib.StorageLibrary
-import io.mockk.every
-import io.mockk.mockk
-import io.mockk.verify
+import il.ac.technion.cs.sd.books.external.InMemoryLineStorageFactory
+import il.ac.technion.cs.sd.books.lib.StorageLibraryTable
+import il.ac.technion.cs.sd.books.lib.readTable
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
 
-/** Unit tests: checks which grades setup saves, no matter how it divides them between files. */
+/** Unit tests: checks the grades table that setup writes. */
 class GradesInitializerTest {
 
-    private val files = mutableMapOf<String, LineStorage>()
-    private val library = mockk<StorageLibrary> {
-        every { open(any()) } answers { files.getOrPut(firstArg()) { InMemoryLineStorage() } }
-    }
+    private val library = StorageLibraryTable(InMemoryLineStorageFactory())
     private val initializer: GradesInitializer = GradesInitializerImpl(library)
 
-    /** The grade of every saved ID. If an ID has several lines, the last one counts. */
-    private fun savedGrades(): Map<String, String> =
-        files.values.flatMap { file -> (0 until file.numberOfLines()).map(file::read) }
-            .associate { it.substringBefore(" ") to it.substringAfter(" ") }
+    /** The saved lines of each ID. */
+    private fun saved(vararg ids: String): Map<String, List<String>> {
+        val table = library.readTable(GRADES_TABLE)
+        return ids.associateWith { table[it] }
+    }
 
     @Test
     fun `setup saves the ID and grade of every row`() {
         initializer.setup("123,100\n456,0\n789,7")
 
-        assertEquals(mapOf("123" to "100", "456" to "0", "789" to "7"), savedGrades())
+        assertEquals(mapOf("123" to listOf("100"), "456" to listOf("0"), "789" to listOf("7")), saved("123", "456", "789"))
     }
 
     @Test
     fun `setup keeps only the last grade of a repeated student`() {
         initializer.setup("123,50\n456,70\n123,60\n123,90")
 
-        assertEquals(mapOf("123" to "90", "456" to "70"), savedGrades())
+        assertEquals(mapOf("123" to listOf("90"), "456" to listOf("70")), saved("123", "456"))
     }
 
     @Test
     fun `setup keeps the last grade even when it is lower`() {
         initializer.setup("123,90\n123,50")
 
-        assertEquals(mapOf("123" to "50"), savedGrades())
+        assertEquals(mapOf("123" to listOf("50")), saved("123"))
     }
 
     @Test
     fun `setup keeps leading zeros in IDs`() {
         initializer.setup("044,20\n44,10")
 
-        assertEquals(mapOf("044" to "20", "44" to "10"), savedGrades())
+        assertEquals(mapOf("044" to listOf("20"), "44" to listOf("10")), saved("044", "44"))
     }
 
     @ParameterizedTest
@@ -58,13 +53,13 @@ class GradesInitializerTest {
     fun `setup ignores blank lines and accepts both line endings`(csv: String) {
         initializer.setup(csv)
 
-        assertEquals(mapOf("123" to "100", "456" to "70"), savedGrades())
+        assertEquals(mapOf("123" to listOf("100"), "456" to listOf("70")), saved("123", "456"))
     }
 
     @Test
-    fun `setup of an empty CSV opens no files`() {
+    fun `setup of an empty CSV saves no grades`() {
         initializer.setup("")
 
-        verify(exactly = 0) { library.open(any()) }
+        assertEquals(mapOf("123" to emptyList<String>()), saved("123"))
     }
 }

@@ -1,7 +1,6 @@
 package il.ac.technion.cs.sd.books.app
 
-// Reviewers and books share one storage, so the prefixes keep equal IDs in different files.
+/** Each line of these tables is "score otherId": the score goes first, because IDs may contain spaces. */
+internal const val REVIEWER_TABLE = "reviewers"
 
-internal fun reviewerFile(reviewerId: String) = "reviewer:$reviewerId"
-
-internal fun bookFile(bookId: String) = "book:$bookId"
+internal const val BOOK_TABLE = "books"

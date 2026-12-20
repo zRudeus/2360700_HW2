@@ -6,9 +6,6 @@ import il.ac.technion.cs.sd.books.external.LineStorageFactory
 
 interface StorageLibrary {
     fun open(fileName: String): LineStorage
-
-    /** The file, or null if nothing was ever written to it. */
-    fun openIfExists(fileName: String): LineStorage?
 }
 
 class StorageLibraryTable @Inject constructor(
@@ -20,20 +17,48 @@ class StorageLibraryTable @Inject constructor(
 
     override fun open(fileName: String): LineStorage =
         openFiles.getOrPut(fileName) { factory.open(fileName) }
-
-    // The storage cannot tell a missing file from an empty one, so both count as missing.
-    override fun openIfExists(fileName: String): LineStorage? =
-        open(fileName).takeIf { it.numberOfLines() > 0 }
 }
 
-/** All lines of the file, in order. */
-fun LineStorage.lines(): Sequence<String> =
-    (0 until numberOfLines()).asSequence().map(::read)
+/**
+ * A read-only map from a key to a list of lines, kept in two files:
+ * "<name>.keys" has one line "start count key" per key, sorted by key, and
+ * "<name>.values" has the lines of every key one after the other.
+ * A lookup is a binary search over the keys, then a read of the key's lines only.
+ */
+class Table(private val keys: LineStorage, private val values: LineStorage) {
 
-/** Saves a "key value" line. The key may contain spaces, but the value may not. */
-fun put(lineStorage: LineStorage, key: String, value: String) =
-    lineStorage.appendLine("$key $value")
+    private val size by lazy { keys.numberOfLines() }
 
-/** The value of every key saved with [put]. If a key was saved several times, the last value counts. */
-fun LineStorage.toMap(): Map<String, String> =
-    lines().associate { it.substringBeforeLast(" ") to it.substringAfterLast(" ") }
+    /** The lines saved for [key], or an empty list if the key is not in the table. */
+    operator fun get(key: String): List<String> {
+        var low = 0
+        var high = size - 1
+        while (low <= high) {
+            val middle = (low + high) ushr 1
+            // The key goes last so that it may contain spaces.
+            val (start, count, middleKey) = keys.read(middle).split(" ", limit = 3)
+            val comparison = middleKey.compareTo(key)
+            when {
+                comparison < 0 -> low = middle + 1
+                comparison > 0 -> high = middle - 1
+                else -> return (start.toInt() until start.toInt() + count.toInt()).map(values::read)
+            }
+        }
+        return emptyList()
+    }
+}
+
+/** Saves [entries] as the table [name]. Write each table once: writing it again appends to the old one. */
+fun StorageLibrary.writeTable(name: String, entries: Map<String, List<String>>) {
+    val keys = open("$name.keys")
+    val values = open("$name.values")
+    var start = 0
+    for (key in entries.keys.sorted()) {
+        val lines = entries.getValue(key)
+        keys.appendLine("$start ${lines.size} $key")
+        lines.forEach(values::appendLine)
+        start += lines.size
+    }
+}
+
+fun StorageLibrary.readTable(name: String) = Table(open("$name.keys"), open("$name.values"))
