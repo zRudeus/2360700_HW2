@@ -12,7 +12,6 @@ class StorageLibraryTable @Inject constructor(
     private val factory: LineStorageFactory
 ) : StorageLibrary {
 
-    /** Files that are already open, so the factory opens each of them only once. */
     private val openFiles = mutableMapOf<String, LineStorage>()
 
     override fun open(fileName: String): LineStorage =

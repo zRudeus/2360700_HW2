@@ -8,7 +8,6 @@ import java.io.ByteArrayInputStream
 import javax.xml.parsers.DocumentBuilderFactory
 import org.w3c.dom.Element
 
-
 interface BookScoreInitializer {
     /** Saves the XML data persistently, so that it could be queried using BookScoreReader */
     fun setup(xmlData: String)

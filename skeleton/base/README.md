@@ -23,7 +23,7 @@ The applications only know `StorageLibrary`, `writeTable`, `readTable` and `Tabl
 
 **BookScore.** Setup parses the XML with the JDK DOM parser (no extra dependency) into two maps, reviewer → (book → score) and book → (reviewer → score); a later review of the same pair replaces the earlier one. It writes two tables, `reviewers` and `books`, each in its own `StorageLibrary` (bound by `@Named`). Each line is `score otherId`: the score goes first because IDs may contain spaces. Every query is one lookup in the right table, then sorting, a map or an average in memory.
 
-Both applications use only 2 (Grades) or 4 (BookScore) files, so `open` stays cheap, and their file names do not overlap.
+Grades uses 2 files and BookScore uses 4, so `open` stays cheap. The two apps never share a file name.
 
 ## Complexity
 

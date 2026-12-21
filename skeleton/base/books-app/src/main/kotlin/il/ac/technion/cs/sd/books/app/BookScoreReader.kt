@@ -1,4 +1,5 @@
 package il.ac.technion.cs.sd.books.app
+
 import com.google.inject.Inject
 import com.google.inject.name.Named
 import il.ac.technion.cs.sd.books.lib.StorageLibrary
@@ -64,8 +65,6 @@ interface BookScoreReader {
 
 }
 
-
-
 class BookScoreReaderImpl @Inject constructor(
     @Named("reviewsToBooks")
     private val reviewsToBooks: StorageLibrary,
@@ -77,7 +76,6 @@ class BookScoreReaderImpl @Inject constructor(
     private val reviewers by lazy { reviewsToBooks.readTable(REVIEWER_TABLE) }
     private val books by lazy { booksToReviews.readTable(BOOK_TABLE) }
 
-    /** Turns lines of "score otherId" into a map from the other ID to the score. */
     private fun scores(lines: List<String>): Map<String, Int> =
         lines.associate { it.substringAfter(" ") to it.substringBefore(" ").toInt() }
 
